@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@reown/appkit": "^1.8.9",
+    "@reown/appkit-adapter-wagmi": "^1.8.9",
+    "@tanstack/react-query": "^5.90.2",
+    "viem": "^2.38.0",
+    "wagmi": "^2.18.0"
+  }
+}
+   

@@ -1,0 +1,233 @@
+/* ====== Cinematic Engine Section with Central Cube ====== */
+.engine-section {
+  position: relative;
+background-color: #000000;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:  16px 16px;
+  overflow: hidden;
+}
+
+.engine-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Increased from 45vw to 60vw, and 550px to 750px */
+  width: min(90vw, 950px);
+  height: min(90vw, 950px);
+  z-index: 1;
+}
+
+.engine-center spline-viewer {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.2);
+}
+
+/* In your CSS file */
+.engine-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  
+  /* ADD THIS LINE 👇 */
+  pointer-events: none; /* Makes the whole container invisible to mouse clicks/hovers */
+}
+
+.engine-title {
+  font-size: clamp( 16px , 4.5vw,  16px );
+  font-weight: 800;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #67e8f9 50%, #a5f3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px hsla(0, 0%, 0%, 0.25));
+}
+
+.engine-subtitle {
+  font-size: clamp( 16px , 2.1vw,  16px );
+  color: rgba(230, 255, 255, 0.88);
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+
+/* === Grid Layout for Corner Cards === */
+.engine-grid {
+  position: relative;
+  width: 100%;
+  height: 75vh;
+  min-height: 650px;
+}
+
+/* === Cinematic Cards === */
+.engine-card {
+  position: absolute;
+  background: transparent; 
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  width: min(300px, 24vw);
+  min-width: 240px;
+  padding: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s ease;
+}
+
+.engine-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 48px rgba(0, 212, 255, 0.25);
+  border-color: rgba(0, 255, 255, 0.3);
+  background: rgba(30, 30, 35, 0.85);
+}
+
+.engine-card h3 {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: #67e8f9;
+  margin-bottom: 16px;
+  font-weight: 800;
+}
+
+.engine-card h4 {
+  font-size: 16px;
+  color: #d8f9ff;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.engine-card p {
+  font-size: 16px;
+  color: rgba(230, 250, 255, 0.85);
+  line-height: 1.6;
+}
+
+/* === Corner Positioning === */
+.corner-top-left {
+  top: 0;
+  left: 0;
+}
+
+.corner-top-right {
+  top: 0;
+  right: 0;
+}
+
+.corner-bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.corner-bottom-right {
+  bottom: 0;
+  right: 0;
+}
+
+/* === Glow Variants === */
+.glow-blue {
+  box-shadow: 0 8px 32px rgba(0, 180, 255, 0.2);
+  border-color: rgba(0, 180, 255, 0.25);
+}
+.glow-blue:hover { 
+  box-shadow: 0 12px 48px rgba(0, 180, 255, 0.4); 
+  border-color: rgba(0, 180, 255, 0.5);
+}
+
+.glow-purple {
+  box-shadow: 0 8px 32px rgba(180, 0, 255, 0.2);
+  border-color: rgba(180, 0, 255, 0.25);
+}
+.glow-purple:hover { 
+  box-shadow: 0 12px 48px rgba(180, 0, 255, 0.4); 
+  border-color: rgba(180, 0, 255, 0.5);
+}
+
+.glow-cyan {
+  box-shadow: 0 8px 32px rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.25);
+}
+.glow-cyan:hover { 
+  box-shadow: 0 12px 48px rgba(0, 255, 255, 0.4); 
+  border-color: rgba(0, 255, 255, 0.5);
+}
+
+.glow-orange {
+  box-shadow: 0 8px 32px rgba(255, 150, 0, 0.2);
+  border-color: rgba(255, 150, 0, 0.25);
+}
+.glow-orange:hover { 
+  box-shadow: 0 12px 48px rgba(255, 150, 0, 0.4); 
+  border-color: rgba(255, 150, 0, 0.5);
+}
+
+/* === Responsive === */
+@media (max-width: 1200px) {
+  .engine-grid {
+    height: 80vh;
+    min-height: 700px;
+  }
+  
+  .engine-card {
+    width: min(280px, 26vw);
+    min-width: 220px;
+    padding: 16px;
+  }
+  
+  .engine-center {
+    width: min(40vw, 480px);
+    height: min(40vw, 480px);
+  }
+}
+
+@media (max-width: 900px) {
+  .engine-section {
+    padding:  16px 16px;
+  }
+  
+  .engine-grid {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  
+  .engine-card {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100%;
+    min-width: unset;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  
+  .engine-center {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: min(75vw, 380px);
+    height: min(75vw, 380px);
+    margin-bottom: 16px;
+  }
+  
+  .engine-title {
+    font-size: 16px;
+  }
+  
+  .engine-subtitle {
+    font-size: 16px;
+  }
+}

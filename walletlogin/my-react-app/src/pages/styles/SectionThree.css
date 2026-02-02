@@ -1,0 +1,172 @@
+/* ============================================
+   SECTION THREE - STICKY ROADMAP WITH CHAIN
+   Two-column sticky layout, tall scroll, chain reacts to scroll
+   ============================================ */
+
+/* Base (legacy) */
+.spline-section-three {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+/* Sticky roadmap variant */
+.sticky-roadmap {
+  height: 360vh; /* very tall for scroll time */
+  overflow: visible;
+}
+
+.roadmap-layout {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr; /* left sticky 3D, right content */
+  gap: 16px;
+  align-items: stretch;
+  padding:  16px 16px;
+  background: #000000; /* solid black background */
+}
+
+/* Left column: sticky frame hosting viewer */
+.roadmap-left {
+  position: sticky; /* keep the viewer locked while scrolling */
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chain-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 0 40px rgba(34,211,238,0.1);
+  background: #000000; /* ensure viewer frame is black */
+}
+
+.chain-frame spline-viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000; /* enforce black within the viewer container */
+}
+
+/* Four glow hotspots mapped roughly along the chain path.
+   These simulate individual link highlights without Spline API. */
+.link-glow {
+  position: absolute;
+  width: clamp(120px, 18vw, 240px);
+  height: clamp(120px, 18vw, 240px);
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(18px) saturate(120%);
+  opacity: 0.12; /* dim by default */
+  transition: opacity 400ms ease, transform 600ms ease;
+  background: radial-gradient(closest-side, rgba(64, 224, 208, 0.45), rgba(0,0,0,0) 70%);
+}
+
+.link-1 { left: 18%; top: 18%; }
+.link-2 { right: 18%; top: 28%; }
+.link-3 { left: 22%; bottom: 28%; }
+.link-4 { right: 20%; bottom: 18%; }
+
+/* Active link intensifies based on data-chain attribute (1..4) */
+.sticky-roadmap[data-chain="1"] .link-1,
+.sticky-roadmap[data-chain="2"] .link-2,
+.sticky-roadmap[data-chain="3"] .link-3,
+.sticky-roadmap[data-chain="4"] .link-4 {
+  opacity: 0.6;
+}
+
+/* Right column: scrolling content */
+.roadmap-right {
+  position: relative;
+  height: auto;
+  padding-right: 16px;
+}
+
+.roadmap-title {
+  font-size: clamp( 16px , 4vw,  16px );
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #9ae6ff 50%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 24px rgba(103, 232, 249, 0.18);
+}
+
+.roadmap-subtitle {
+  font-size: clamp( 16px , 2vw,  16px );
+  color: rgba(230, 255, 255, 0.86);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.roadmap-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.roadmap-block {
+  position: relative;
+  padding:  16px   16px   16px 16px;
+  border-left: 3px solid rgba(103, 232, 249, 0.5);
+  background: linear-gradient(to right, rgba(34, 211, 238, 0.06), rgba(34,211,238,0.02));
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.roadmap-block:hover {
+  transform: translateX(8px);
+  border-color: #67e8f9;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.18);
+}
+
+.roadmap-badge {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #021018;
+  background: linear-gradient(135deg, #22d3ee 0%, #67e8f9 50%, #a5f3fc 100%);
+  padding:  16px 16px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.roadmap-block-title {
+  font-size: 16px;
+  color: #d8f9ff;
+  margin-bottom: 16px;
+}
+
+.roadmap-block-desc {
+  font-size: 16px;
+  color: rgba(230, 255, 255, 0.86);
+  line-height: 1.7;
+}
+
+/* Mobile stacking */
+@media (max-width: 900px) {
+  .roadmap-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding:  16px 16px;
+  }
+  .roadmap-right {
+    overflow: visible;
+    height: auto;
+  }
+  .chain-frame {
+    height: 50vh;
+  }
+  .link-glow { opacity: 0.22; }
+}

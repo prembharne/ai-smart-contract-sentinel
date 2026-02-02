@@ -1,0 +1,300 @@
+/* ===== Cinematic 4th Section ===== */
+/* Base container for section four */
+.spline-section-four {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  background: radial-gradient(circle at 50% 20%, #030b15 0%, #020912 65%, #000 100%);
+  perspective: 1200px;
+}
+
+/* Ensure hero spacing from shared .hero-section doesn't add extra gap here */
+.spline-section-four.hero-section {
+  margin-bottom: 0;
+}
+
+/* 3D Spline Scene */
+.spline-container,
+.storm-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: scale(1.05);
+  filter: brightness(1.05) contrast(1.15) saturate(1.2);
+  transition: filter 2s ease, transform 3s ease;
+}
+
+.spline-section-four:hover .storm-scene {
+  transform: scale(1.08);
+  filter: brightness(1.1) contrast(1.25);
+}
+
+/* Atmospheric Overlay */
+.storm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.4) 12%,
+      rgba(0, 0, 0, 0.82) 100%
+    ),
+    radial-gradient(
+      100% 55% at 50% 15%,
+      rgba(12, 20, 30, 0.35) 0%,
+      rgba(0, 0, 0, 0.0) 60%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
+  backdrop-filter: blur(3px);
+  animation: stormMist 14s ease-in-out infinite alternate;
+}
+
+@keyframes stormMist {
+  0% {
+    backdrop-filter: blur(2px);
+  }
+  100% {
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* Cinematic Hero Content */
+.storm-content {
+  position: relative;
+  z-index: 3;
+  max-width: 950px;
+  text-align: center;
+  padding: 64px 32px 96px;
+  color: #e5f6ff;
+  backdrop-filter: blur(4px);
+  animation: fadeUp 1.5s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.storm-title {
+  font-size: clamp(35.2px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e6f7fb;
+  margin-bottom: 14.4px;
+  text-shadow: 0 0 18px rgba(64, 224, 208, 0.35), 0 0 48px rgba(64, 224, 208, 0.15);
+  display: inline-block;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  animation: titleReveal 2.2s ease-out forwards;
+}
+
+@keyframes titleReveal {
+  0% { opacity: 0; letter-spacing: 0.2em; filter: blur(2px); }
+  60% { opacity: 1; letter-spacing: 0.08em; filter: blur(0.5px); }
+  100% { opacity: 1; letter-spacing: 0.06em; filter: blur(0); }
+}
+
+.storm-subtitle {
+  font-size: clamp(16px, 2.2vw, 19.2px);
+  color: rgba(230, 255, 255, 0.9);
+  margin-bottom: 48px;
+  line-height: 1.72;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.12);
+  transform: translateY(6px);
+  animation: subtitleDrift 2.4s ease-out 0.6s forwards;
+}
+
+@keyframes subtitleDrift {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Feature Cards */
+.storm-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.storm-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 28.8px 22.4px;
+  width: 270px;
+  color: #e0f7fa;
+  transition: all 0.5s ease;
+  transform: translateY(0);
+  position: relative;
+  overflow: hidden;
+}
+
+.storm-card h3 {
+  font-size: 20px;
+  margin-bottom: 9.6px;
+  color: #9cf2ff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
+}
+
+.storm-card p {
+  font-size: 15.2px;
+  color: rgba(240, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+.storm-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.25), inset 0 0 15px rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 255, 255, 0.3);
+}
+
+/* Depth Glow on Hover */
+.storm-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  box-shadow: 0 0 30px 10px rgba(0, 255, 255, 0.2);
+  transition: opacity 0.4s ease;
+}
+.storm-card:hover::before {
+  opacity: 0.3;
+}
+
+/* Animated radar line sweep on hover */
+.storm-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,255,255,0.15), transparent);
+  transform: skewX(-12deg);
+  opacity: 0;
+}
+.storm-card:hover::after {
+  animation: radarSweep 0.9s ease-out forwards;
+}
+
+@keyframes radarSweep {
+  0% { left: -45%; opacity: 0; }
+  30% { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+
+/* Subtle drift for card 1 (waves) */
+.storm-features .storm-card:nth-child(1) {
+  animation: waveDrift 5.5s ease-in-out infinite;
+}
+
+@keyframes waveDrift {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-6px) translateX(6px); }
+}
+
+/* Anchor stability for card 2 */
+.storm-features .storm-card:nth-child(2) {
+  transform-origin: center;
+}
+.storm-features .storm-card:nth-child(2)::after {
+  content: "⚓";
+  position: absolute;
+  top: -18px;
+  right: 14px;
+  font-size: 20px;
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.4s ease;
+}
+.storm-features .storm-card:nth-child(2):hover::after {
+  opacity: 1;
+  transform: translateY(26px);
+}
+
+/* Lighthouse sweep for card 3 */
+.storm-features .storm-card:nth-child(3)::before {
+  content: "";
+  position: absolute;
+  left: -120%;
+  top: 0;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.18), rgba(255,255,255,0.0));
+  transform: rotate(0.5deg);
+  opacity: 0;
+}
+.storm-features .storm-card:nth-child(3):hover::before {
+  opacity: 1;
+  animation: lighthouseSweep 1.6s ease-out;
+}
+
+@keyframes lighthouseSweep {
+  from { left: -120%; }
+  to { left: 120%; }
+}
+
+/* Cinematic Section Transition */
+.section-transition {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(to bottom, rgba(0, 10, 20, 0) 0%, rgba(0, 5, 10, 0.8) 100%);
+  position: relative;
+  z-index: 3;
+  margin-top: 32px;
+}
+
+/* Continuation Cinematic Section */
+.cinematic-section {
+  position: relative;
+  z-index: 4;
+  background: linear-gradient(to bottom, #01070e, #000);
+  padding: 96px 32px;
+  text-align: center;
+  color: #d7faff;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.cinematic-section h2 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+}
+
+.cinematic-section p {
+  font-size: 16.8px;
+  line-height: 1.8;
+  color: rgba(230, 255, 255, 0.85);
+  margin-bottom: 24px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .storm-title {
+    font-size: 32px;
+  }
+  .storm-subtitle {
+    font-size: 15.68px;
+  }
+  .storm-card {
+    width: 90%;
+  }
+  .storm-features {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cinematic-section h2 {
+    font-size: 28.8px;
+  }
+}

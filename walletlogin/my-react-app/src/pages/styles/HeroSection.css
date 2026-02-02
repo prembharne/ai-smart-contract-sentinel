@@ -1,0 +1,163 @@
+/* ============================================
+   HERO SECTION STYLES
+   First landing section with Spline 3D background
+   ============================================ */
+
+.hero-section {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    margin-bottom: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    margin-bottom: 16px;
+  }
+}
+
+.spline-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.spline-background spline-viewer {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-effect-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Typography */
+.hero-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.8em;
+  color: rgba(103, 232, 249, 0.9);
+}
+
+@media (min-width: 768px) {
+  .hero-label {
+    font-size: 16px;
+  }
+}
+
+.hero-title {
+  background: linear-gradient(to right, white, #a5f3fc, white);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1.25;
+  filter: drop-shadow(0 0 30px rgba(34, 211, 238, 0.5));
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: 80px;
+  }
+}
+
+.hero-subtitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-size: 20px;
+  color: rgba(224, 242, 254, 0.9);
+}
+
+@media (min-width: 768px) {
+  .hero-subtitle {
+    font-size: 24px;
+  }
+}
+
+.hero-subtitle-text {
+  font-weight: 300;
+}
+
+.hero-flip-words {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.flip-words-text {
+  background: linear-gradient(to right, #67e8f9, #c4b5fd);
+  background-clip: text;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+@media (min-width: 768px) {
+  .flip-words-text {
+    font-size: 32px;
+  }
+}
+
+.hero-description {
+  max-width: 700px;
+  text-wrap: balance;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.625;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (min-width: 768px) {
+  .hero-description {
+    font-size: 20px;
+  }
+}
+
+/* Buttons */
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .hero-buttons {
+    flex-direction: row;
+  }
+}

@@ -1,0 +1,179 @@
+.wallet-connect {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.connect-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.connect-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.connect-btn:active {
+  transform: translateY(0);
+}
+
+.wallet-connected {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px 30px;
+  border-radius: 15px;
+  margin: 30px 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.wallet-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+}
+
+.wallet-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wallet-status {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.network-badge {
+  background: rgba(102, 126, 234, 0.3);
+  border: 1px solid rgba(102, 126, 234, 0.6);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.wallet-address {
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.explorer-link,
+.contract-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.explorer-link:hover,
+.contract-link:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.wallet-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.disconnect-btn,
+.switch-network-btn {
+  border: 2px solid;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.disconnect-btn {
+  background: rgba(255, 107, 107, 0.3);
+  border-color: #ff6b6b;
+}
+
+.disconnect-btn:hover {
+  background: rgba(255, 107, 107, 0.5);
+  transform: translateY(-2px);
+}
+
+.switch-network-btn {
+  background: rgba(255, 193, 7, 0.3);
+  border-color: #ffc107;
+}
+
+.switch-network-btn:hover {
+  background: rgba(255, 193, 7, 0.5);
+  transform: translateY(-2px);
+}
+
+.error-message {
+  background: rgba(255, 107, 107, 0.2);
+  border: 1px solid #ff6b6b;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.warning-message {
+  background: rgba(255, 193, 7, 0.2);
+  border: 1px solid #ffc107;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.warning-message a {
+  color: #ffc107;
+  text-decoration: underline;
+  margin-left: 5px;
+}
+
+.network-info {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.network-info p {
+  margin: 5px 0;
+}
+
+.network-info strong {
+  color: #51cf66;
+}
+
+@media (max-width: 768px) {
+  .wallet-connected {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .wallet-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .disconnect-btn,
+  .switch-network-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,116 @@
+.contract-info-banner {
+  background: rgba(102, 126, 234, 0.2);
+  border: 1px solid rgba(102, 126, 234, 0.4);
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin: 20px 0;
+}
+
+.contract-address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.contract-address .label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.contract-address code {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+.view-contract-btn {
+  background: rgba(102, 126, 234, 0.3);
+  border: 1px solid rgba(102, 126, 234, 0.6);
+  color: white;
+  padding: 6px 15px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.view-contract-btn:hover {
+  background: rgba(102, 126, 234, 0.5);
+  transform: translateY(-2px);
+}
+
+.vault-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.info-label {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 1.4rem;
+  font-weight: bold;
+  word-break: break-all;
+  margin: 8px 0;
+}
+
+.info-subtext {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-top: 5px;
+}
+
+.status.active {
+  color: #51cf66;
+}
+
+.status.paused {
+  color: #ff6b6b;
+}
+
+@media (max-width: 1024px) {
+  .vault-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .vault-info {
+    grid-template-columns: 1fr;
+  }
+
+  .contract-address {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contract-address code {
+    width: 100%;
+  }
+}

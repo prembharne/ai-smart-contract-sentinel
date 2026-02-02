@@ -1,0 +1,25 @@
+/* ============================================
+   HOMEPAGE STYLES - GUARDIAN ANGEL
+   Main stylesheet with modular imports
+   ============================================ */
+
+/* Base Layout */
+@import './styles/BaseLayout.css';
+
+/* Hero Section */
+@import './styles/HeroSection.css';
+
+/* Buttons */
+@import './styles/Buttons.css';
+
+/* Section Two - Autonomous Agent */
+@import './styles/AgentSection.css';
+
+/* Section Three - Spline Viewer */
+@import './styles/SectionThree.css';
+
+/* Section Four - Maps the Storm */
+@import './styles/StormSection.css';
+
+/* Section Five - Spline Viewer */
+@import './styles/SectionFive.css';

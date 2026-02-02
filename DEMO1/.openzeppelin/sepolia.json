@@ -1,0 +1,178 @@
+{
+  "manifestVersion": "3.2",
+  "proxies": [
+    {
+      "address": "0x4cd0822E280e686EbB24F85cCb63A6c43E480c11",
+      "txHash": "0x617bf86a302fd285fcbdf8789dffbe8856b620c10797920423bde7a7d224e404",
+      "kind": "uups"
+    },
+    {
+      "address": "0x7B3c5eE11c1fcf70fB0a6C1ad3524DAcca09D1D1",
+      "txHash": "0x66372548ecd6ee33672a4eb493c4cc38286f6c5932a2d93d85941db5a92e5703",
+      "kind": "uups"
+    },
+    {
+      "address": "0xA0b5e18e9bf786cc90ee703917AA8cA96ed795aC",
+      "txHash": "0xbc8f5a7c2923bb0c8eac76b3b619018460d973925da5ea2885905578f12eb4f3",
+      "kind": "uups"
+    },
+    {
+      "address": "0x00d4Ef0b50DB8FD394DA55fdFE387240c782DA85",
+      "txHash": "0xebb1540bb8e787acf603e72972586bf6dfe38947aafa6fa8e57cdad3fe4e5b9f",
+      "kind": "uups"
+    },
+    {
+      "address": "0x7126891cFAaf21669EaAEc1Bc7938cb123799307",
+      "txHash": "0xec5ec9d23c374b6ac138bae9b51b118881ca969cde3e585b9afdb81d3c6b7b8a",
+      "kind": "uups"
+    },
+    {
+      "address": "0x1Fb579642cb6c3A0643B4a7C1e70E24D08F930f4",
+      "txHash": "0x7143e0c71a681d8a6a81fe8cc312d00599d0bbc210eaa11311242f2eefeb795f",
+      "kind": "uups"
+    }
+  ],
+  "impls": {
+    "5e4a3862303864ea0acbc3e90c97bc8740f5064c4c4106eb0ecd692715cc1541": {
+      "address": "0x162C1d2B9d305310342EA8bA5376183B7D609e40",
+      "txHash": "0x624f187be2fb31ae652b87350ad33f4fe67983ac25bea8c3438644fa56ea6d30",
+      "layout": {
+        "solcVersion": "0.8.22",
+        "storage": [
+          {
+            "label": "balances",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_mapping(t_address,t_uint256)",
+            "contract": "VulnerableVault",
+            "src": "contracts\\VulnerableVault.sol:29"
+          },
+          {
+            "label": "totalDeposits",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256",
+            "contract": "VulnerableVault",
+            "src": "contracts\\VulnerableVault.sol:32"
+          },
+          {
+            "label": "version",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_string_storage",
+            "contract": "VulnerableVault",
+            "src": "contracts\\VulnerableVault.sol:35"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_struct(InitializableStorage)73_storage": {
+            "label": "struct Initializable.InitializableStorage",
+            "members": [
+              {
+                "label": "_initialized",
+                "type": "t_uint64",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_initializing",
+                "type": "t_bool",
+                "offset": 8,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(OwnableStorage)13_storage": {
+            "label": "struct OwnableUpgradeable.OwnableStorage",
+            "members": [
+              {
+                "label": "_owner",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(PausableStorage)224_storage": {
+            "label": "struct PausableUpgradeable.PausableStorage",
+            "members": [
+              {
+                "label": "_paused",
+                "type": "t_bool",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_uint64": {
+            "label": "uint64",
+            "numberOfBytes": "8"
+          },
+          "t_mapping(t_address,t_uint256)": {
+            "label": "mapping(address => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_string_storage": {
+            "label": "string",
+            "numberOfBytes": "32"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        },
+        "namespaces": {
+          "erc7201:openzeppelin.storage.Pausable": [
+            {
+              "contract": "PausableUpgradeable",
+              "label": "_paused",
+              "type": "t_bool",
+              "src": "@openzeppelin\\contracts-upgradeable\\utils\\PausableUpgradeable.sol:21",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Ownable": [
+            {
+              "contract": "OwnableUpgradeable",
+              "label": "_owner",
+              "type": "t_address",
+              "src": "@openzeppelin\\contracts-upgradeable\\access\\OwnableUpgradeable.sol:24",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Initializable": [
+            {
+              "contract": "Initializable",
+              "label": "_initialized",
+              "type": "t_uint64",
+              "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:69",
+              "offset": 0,
+              "slot": "0"
+            },
+            {
+              "contract": "Initializable",
+              "label": "_initializing",
+              "type": "t_bool",
+              "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:73",
+              "offset": 8,
+              "slot": "0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

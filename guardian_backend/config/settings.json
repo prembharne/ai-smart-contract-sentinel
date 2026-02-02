@@ -1,0 +1,7 @@
+{
+  "anomaly_threshold": 45,
+  "event_listener": {
+    "poll_interval_seconds": 5,
+    "start_block": "latest"
+  }
+}
